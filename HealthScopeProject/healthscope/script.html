@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>HealthScope</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Health<span>Scope</span></div>
+        <div class="nav-links">
+            <button onclick="goPage('overview')">Vue Globale</button>
+            <button onclick="goPage('trends')">Évolutions</button>
+            <button onclick="goPage('compare')">Comparaison</button>
+            <button onclick="goPage('export')">Export</button>
+        </div>
+        <div class="nav-right">
+            <span id="last-update">—</span>
+        </div>
+    </nav>
+    <!-- ================= OVERVIEW ================= -->
+    <div id="page-overview" class="page active">
+        <h1>
+            <span class="main">Santé Mondiale</span>
+            <span class="sub">en temps réel</span>
+        </h1>
+        <p class="description">
+            Tableau de bord interactif des données épidémiologiques mondiales.
+        </p>
+        <br>
+        <div id="stats"></div>
+        <div class="panel">
+            <h2>Carte Épidémiologique Mondiale:</h2>
+            <div id="map"></div>
+        </div>
+        <div class="panel">
+            <h2>Top 10 Pays — Cas Cumulés:</h2>
+            <div id="top"></div>
+        </div>
+        <div class="panel">
+            <h2>Répartition Mondiale:</h2>
+            <canvas id="donut"></canvas>
+        </div>
+    </div>
+    <!-- ================= TRENDS ================= -->
+    <div id="page-trends" class="page">
+        <h2>Évolution</h2>
+        <canvas id="trend"></canvas>
+    </div>
+    <!-- ================= COMPARE ================= -->
+    <div id="page-compare" class="page">
+        <h2>Comparaison</h2>
+        <select id="countrySelect"></select>
+        <button onclick="addCountry()">Ajouter</button>
+        <canvas id="compareChart"></canvas>
+        <div id="compareTable"></div>
+    </div>
+    <!-- ================= EXPORT ================= -->
+    <div id="page-export" class="page">
+        <h2>Export PDF</h2>
+        <button onclick="exportPDF()">Télécharger PDF</button>
+    </div>
+    <script src="java.js"></script>
+</body>
+</html>
